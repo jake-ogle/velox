@@ -1,0 +1,11 @@
+[package]
+name = "velox"
+version = "0.1.0"
+edition = "2024"
+description = "A sleek, zero-dependency local coding agent harness for Apple Silicon powered by metal-lm"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

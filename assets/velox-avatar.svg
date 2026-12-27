@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="#1B2232"/>
+      <stop offset="55%" stop-color="#10131A"/>
+      <stop offset="100%" stop-color="#090B0F"/>
+    </radialGradient>
+    <linearGradient id="leftBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2F5FA"/>
+      <stop offset="45%" stop-color="#A8B3C7"/>
+      <stop offset="100%" stop-color="#4A5468"/>
+    </linearGradient>
+    <linearGradient id="rightBlade" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#C8D3E6"/>
+      <stop offset="100%" stop-color="#5B677E"/>
+    </linearGradient>
+    <linearGradient id="accentCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7CF0F5"/>
+      <stop offset="55%" stop-color="#4F8EFF"/>
+      <stop offset="100%" stop-color="#6B5CFF"/>
+    </linearGradient>
+    <linearGradient id="borderRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="bottomRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5CE1E6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#5CE1E6" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#4F8EFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6B5CFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="coreGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian squircle container -->
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#bgGlow)"/>
+  <rect x="5" y="5" width="246" height="246" rx="55" fill="none" stroke="url(#borderRim)" stroke-width="1.5"/>
+
+  <!-- Subtle kinetic horizon line -->
+  <rect x="56" y="216" width="144" height="2.5" rx="1.25" fill="url(#bottomRule)"/>
+
+  <!-- Ambient glow behind vertex -->
+  <circle cx="128" cy="144" r="28" fill="#4F8EFF" opacity="0.22" filter="url(#coreGlow)"/>
+
+  <!-- Sleek geometric V blades -->
+  <g transform="translate(0, -2)">
+    <!-- Left angled blade -->
+    <polygon points="56,66 90,66 128,156 112,188" fill="url(#leftBlade)"/>
+    <!-- Right angled blade -->
+    <polygon points="200,66 166,66 128,156 144,188" fill="url(#rightBlade)"/>
+    <!-- Sharp inner bevel accent -->
+    <polygon points="128,156 112,188 128,194 144,188" fill="#1C2230" opacity="0.55"/>
+    <!-- Central kinetic diamond spark -->
+    <polygon points="128,108 140,128 128,148 116,128" fill="url(#accentCore)" filter="url(#coreGlow)"/>
+    <polygon points="128,116 134,128 128,140 122,128" fill="#FFFFFF" opacity="0.88"/>
+    <!-- Subtle specular top edges -->
+    <line x1="56" y1="66" x2="90" y2="66" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="166" y1="66" x2="200" y2="66" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.5"/>
+  </g>
+</svg>
